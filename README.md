@@ -414,12 +414,15 @@ Python 3.12 이상이 필요합니다(`backend/.python-version`).
 
 | 디렉터리 | 성격 | 들어 있는 것 |
 |---|---|---|
-| `scripts/` | 사람이 돌리는 작업. 서버를 띄우거나 파일을 고치거나 만든다 | `run.sh`, `test.sh`, `lint.sh`, `verify.sh`(검증 게이트), `db-backup.sh` |
+| `scripts/` | 사람이 돌리는 작업. 서버를 띄우거나 파일을 고치거나 만든다 | `setup.sh`(설치·점검), `run.sh`, `test.sh`, `lint.sh`, `verify.sh`(검증 게이트), `db-backup.sh` |
 | `tools/` | 한 가지만 보는 검사·조회기. 읽기 전용이고 `--json` 과 종료 코드로 다른 스크립트·훅이 부른다 | `check-test-sync.py`, `check-env-sync.py`, `check-schema.py`, `check-api.py`, `db-stats.py` |
 
 `tools/` 의 것은 아무것도 쓰지 않는다(`app.db` 는 `mode=ro` 로 연다). 백엔드 코드를 import 하는
 검사기는 로컬 `.env` 를 읽지 않고 테스트 기본값으로 돈다. 커밋 전에는 `scripts/verify.sh --changed`
 하나면 된다. 각 파일의 `-h` 에 사용법이 있다.
+
+새로 클론했으면 `scripts/setup.sh` 부터 돌린다 (Claude Code 에서는 `/setup`). 백엔드·프론트엔드
+의존성을 깔고 `backend/.env` 를 만든 뒤 스키마와 테스트까지 확인한다. 다시 돌려도 안전하다.
 
 ## 알려진 제약
 
